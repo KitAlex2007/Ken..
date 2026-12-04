@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome Home Ken</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Gatekeeper: Grand Double Doors -->
+  <div id="gatekeeper-overlay" role="dialog" aria-modal="true" aria-label="Welcome Gate">
+    <div class="gate-header">
+      <div class="gate-sign">
+        <span class="gate-sign-icon" aria-hidden="true">📱↻</span>
+        <span>Flip your phone over for a better experience</span>
+      </div>
+      <p id="gate-status" class="gate-status">Tap either door to open and start the story</p>
+    </div>
+
+    <div class="double-doors-stage">
+      <button id="door-left" class="grand-door left-door" type="button" aria-label="Open Left Door">
+        <span class="door-panel"></span>
+        <span class="door-panel"></span>
+        <span class="door-handle"></span>
+      </button>
+
+      <button id="door-right" class="grand-door right-door" type="button" aria-label="Open Right Door">
+        <span class="door-panel"></span>
+        <span class="door-panel"></span>
+        <span class="door-handle"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Settings Bar -->
+  <header id="top-bar" role="banner">
+    <div class="brand-title">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span id="ui-brand-title">Welcome Home Ken</span>
+    </div>
+
+    <div class="controls-group">
+      <div class="control-pill" role="group" aria-label="Time of Day">
+        <span id="ui-time-label" class="control-label">TIME</span>
+        <button class="seg-btn" data-time="morning" id="btn-time-morning">Morning</button>
+        <button class="seg-btn active" data-time="afternoon" id="btn-time-afternoon">Afternoon</button>
+        <button class="seg-btn" data-time="sunset" id="btn-time-sunset">Sunset</button>
+        <button class="seg-btn" data-time="night" id="btn-time-night">Night</button>
+      </div>
+
+      <div class="control-pill" role="group" aria-label="Car Color">
+        <span id="ui-car-label" class="control-label">CAR</span>
+        <button class="color-swatch active" data-car="red" style="background:#ef4444;" title="Red"></button>
+        <button class="color-swatch" data-car="blue" style="background:#3b82f6;" title="Blue"></button>
+        <button class="color-swatch" data-car="gold" style="background:#eab308;" title="Gold"></button>
+        <button class="color-swatch" data-car="emerald" style="background:#10b981;" title="Emerald"></button>
+        <button class="color-swatch" data-car="violet" style="background:#8b5cf6;" title="Violet"></button>
+      </div>
+
+      <button id="btn-lang-toggle" class="action-chip" type="button">RU / EN</button>
+      <button id="btn-sound-toggle" class="action-chip" type="button">Sound: ON</button>
+      <button id="btn-replay" class="action-chip replay" type="button">Replay</button>
+    </div>
+  </header>
+
+  <!-- Main Story Viewport -->
+  <main id="story-viewport">
+    <!-- Stages 1 & 2: Outdoor Journey -->
+    <section id="outdoor-scene" class="scene" aria-label="Hospital to Home Journey">
+      <div class="stars-layer" aria-hidden="true"></div>
+      <div class="aurora-layer" aria-hidden="true"></div>
+      <div class="celestial-body" aria-hidden="true"></div>
+      <div class="hill-back" aria-hidden="true"></div>
+
+      <div class="cozy-home">
+        <div class="home-roof"></div>
+        <div class="home-chimney"></div>
+        <div class="home-walls">
+          <div class="home-window"></div>
+          <div class="home-door-area">
+            <div id="outdoor-home-door" class="home-door" role="button" tabindex="0" aria-label="Home Door">
+              <span class="door-knob"></span>
+            </div>
+            <div class="welcome-mat"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="stage2-controls" class="hidden">
+        <div id="golden-key-prompt" class="key-badge hidden" role="button" tabindex="0">
+          <span>🔑</span>
+          <span id="ui-use-key-text">Use it to open the door</span>
+        </div>
+        <button id="btn-press-mat" class="game-btn" type="button">Press here</button>
+        <button id="btn-open-door" class="game-btn secondary hidden" type="button">Open Door</button>
+      </div>
+
+      <div class="hospital-building">
+        <div class="flag-pole-wrap">
+          <div class="flag-pole"></div>
+          <div class="russian-flag" title="Russian Flag">
+            <div class="ru-white"></div>
+            <div class="ru-blue"></div>
+            <div class="ru-red"></div>
+          </div>
+        </div>
+        <div class="hospital-roof"></div>
+        <div class="hospital-facade">
+          <div class="hospital-cross">+ HOSPITAL</div>
+          <div class="hospital-windows-grid">
+            <div class="hosp-win"></div>
+            <div class="hosp-win"></div>
+            <div class="hosp-win"></div>
+            <div class="hosp-win"></div>
+            <div class="hosp-win"></div>
+            <div class="hosp-win"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="snow-ground"></div>
+      <div class="snowy-road"></div>
+
+      <div id="car-unit" role="button" tabindex="0" aria-label="Car">
+        <div id="car-prompt" class="car-prompt">
+          <span id="ui-press-move" class="car-prompt-pill">Press to move</span>
+          <span class="car-prompt-arrow">↓</span>
+        </div>
+        <div class="car-body-shell">
+          <div class="car-cabin">
+            <div class="car-glass"></div>
+            <div class="car-glass"></div>
+          </div>
+          <div class="car-chassis">
+            <div class="car-headlight"></div>
+          </div>
+          <div class="car-wheel front"></div>
+          <div class="car-wheel rear"></div>
+        </div>
+      </div>
+
+      <canvas id="snow-canvas"></canvas>
+    </section>
+
+    <!-- Stage 3: Warm Apartment Celebration -->
+    <section id="apartment-scene" class="scene hidden" aria-label="Warm Apartment Celebration">
+      <div class="wood-wainscot"></div>
+      <div id="room-dim-overlay"></div>
+      <canvas id="confetti-canvas"></canvas>
+
+      <div class="bunting-banner" aria-hidden="true">
+        <div class="bunting-row">
+          <div class="bunting-flag" style="background:#fde047;">W</div>
+          <div class="bunting-flag" style="background:#fda4af;">e</div>
+          <div class="bunting-flag" style="background:#7dd3fc;">l</div>
+          <div class="bunting-flag" style="background:#86efac;">c</div>
+          <div class="bunting-flag" style="background:#fcd34d;">o</div>
+          <div class="bunting-flag" style="background:#c4b5fd;">m</div>
+          <div class="bunting-flag" style="background:#fdba74;">e</div>
+          <div class="bunting-gap"></div>
+          <div class="bunting-flag" style="background:#6ee7b7;">h</div>
+          <div class="bunting-flag" style="background:#fde047;">o</div>
+          <div class="bunting-flag" style="background:#f9a8d4;">m</div>
+          <div class="bunting-flag" style="background:#93c5fd;">e</div>
+        </div>
+        <div class="bunting-row">
+          <div class="bunting-flag" style="background:#fcd34d;">K</div>
+          <div class="bunting-flag" style="background:#86efac;">e</div>
+          <div class="bunting-flag" style="background:#fca5a5;">n</div>
+        </div>
+      </div>
+
+      <div class="apt-window" aria-label="Apartment Window">
+        <div class="apt-window-sky">
+          <canvas id="window-snow-canvas"></canvas>
+          <div class="apt-window-snowbank"></div>
+          <div class="apt-window-cross-v"></div>
+          <div class="apt-window-cross-h"></div>
+        </div>
+      </div>
+
+      <div class="balloons-cluster" aria-hidden="true">
+        <div class="balloon" style="background:#f43f5e; animation-delay:0s;"></div>
+        <div class="balloon" style="background:#fbbf24; animation-delay:0.45s;"></div>
+        <div class="balloon" style="background:#38bdf8; animation-delay:0.9s;"></div>
+        <div class="balloon" style="background:#a78bfa; animation-delay:1.35s;"></div>
+      </div>
+
+      <div class="party-popper left" data-popper="left" role="button" tabindex="0" aria-label="Left Party Popper">
+        <svg viewBox="0 0 64 64" width="100%" height="100%">
+          <polygon points="10,54 26,18 46,38" fill="#f59e0b" stroke="#b45309" stroke-width="2.5" />
+          <line x1="20" y1="32" x2="36" y2="48" stroke="#ef4444" stroke-width="4" />
+          <circle cx="48" cy="16" r="3.2" fill="#ec4899" />
+          <circle cx="36" cy="10" r="3.2" fill="#3b82f6" />
+          <circle cx="54" cy="28" r="3.2" fill="#10b981" />
+        </svg>
+      </div>
+
+      <div class="party-popper right" data-popper="right" role="button" tabindex="0" aria-label="Right Party Popper">
+        <svg viewBox="0 0 64 64" width="100%" height="100%" style="transform: scaleX(-1);">
+          <polygon points="10,54 26,18 46,38" fill="#8b5cf6" stroke="#5b21b6" stroke-width="2.5" />
+          <line x1="20" y1="32" x2="36" y2="48" stroke="#fbbf24" stroke-width="4" />
+          <circle cx="48" cy="16" r="3.2" fill="#f43f5e" />
+          <circle cx="36" cy="10" r="3.2" fill="#38bdf8" />
+          <circle cx="54" cy="28" r="3.2" fill="#10b981" />
+        </svg>
+      </div>
+
+      <div class="fireplace" aria-label="Fireplace">
+        <div class="mantelpiece"></div>
+        <div class="hearth-opening">
+          <div class="torch-flame-wrap">
+            <div class="torch-flame-outer"></div>
+            <div class="torch-flame-inner"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="white-cat" class="cat-spot" role="button" tabindex="0" aria-label="White Cat">
+        <div id="cat-bubble" class="cat-bubble hidden">Meow! Welcome home, Ken!</div>
+        <div class="cat-assembly">
+          <div class="cat-head-group">
+            <svg viewBox="0 0 96 66" width="76" height="52">
+              <polygon points="16,28 22,6 36,20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <polygon points="80,28 74,6 60,20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <polygon points="20,25 24,11 33,20" fill="#fbcfe8" />
+              <polygon points="76,25 72,11 63,20" fill="#fbcfe8" />
+              <ellipse cx="48" cy="38" rx="28" ry="23" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <g id="cat-eyes-normal">
+                <circle cx="37" cy="36" r="3.4" fill="#1e293b" />
+                <circle cx="59" cy="36" r="3.4" fill="#1e293b" />
+              </g>
+              <g id="cat-eyes-happy" class="hidden">
+                <path d="M32,37 Q37,31 42,37" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M54,37 Q59,31 64,37" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+              <polygon points="45,42 51,42 48,46" fill="#f472b6" />
+              <path d="M42,48 Q48,53 54,48" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" />
+              <ellipse cx="30" cy="43" rx="4.2" ry="2.6" fill="#fbcfe8" />
+              <ellipse cx="66" cy="43" rx="4.2" ry="2.6" fill="#fbcfe8" />
+              <line x1="12" y1="36" x2="25" y2="38" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="12" y1="43" x2="25" y2="43" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="71" y1="38" x2="84" y2="36" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="71" y1="43" x2="84" y2="43" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="cat-body-group">
+            <svg viewBox="0 0 112 52" width="88" height="40">
+              <path d="M76,34 Q102,24 96,8" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+              <ellipse cx="52" cy="30" rx="28" ry="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+              <ellipse cx="38" cy="43" rx="8" ry="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+              <ellipse cx="66" cy="43" rx="8" ry="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="fridge-wrap">
+        <div class="fridge-body" aria-label="Refrigerator Interior">
+          <div class="fridge-item" data-fridge-item="milk">
+            <span class="fridge-welcome-tag hidden">welcome home ~</span>
+            <span style="font-size:1.1rem;">🥛</span>
+            <span class="fridge-item-label" id="label-milk">Milk</span>
+          </div>
+          <div class="fridge-item" data-fridge-item="nuts">
+            <span class="fridge-welcome-tag hidden">welcome home ~</span>
+            <span style="font-size:1.1rem;">🥜</span>
+            <span class="fridge-item-label" id="label-nuts">Nuts</span>
+          </div>
+          <div class="fridge-item" data-fridge-item="potato">
+            <span class="fridge-welcome-tag hidden">welcome home ~</span>
+            <span style="font-size:1.1rem;">🍠</span>
+            <span class="fridge-item-label" id="label-potato">Sweet Potato</span>
+          </div>
+          <div class="fridge-item" data-fridge-item="water">
+            <span class="fridge-welcome-tag hidden">welcome home ~</span>
+            <span style="font-size:1.1rem;">💧</span>
+            <span class="fridge-item-label" id="label-water">Water</span>
+          </div>
+        </div>
+
+        <div id="fridge-door" class="fridge-door" role="button" tabindex="0" aria-label="Refrigerator Door">
+          <div class="fridge-handle"></div>
+        </div>
+
+        <button id="btn-fridge-toggle" class="game-btn fridge-toggle-btn" type="button">Open fridge</button>
+      </div>
+
+      <div id="floor-lamp" class="floor-lamp-wrap">
+        <div class="lamp-control-row">
+          <button id="btn-lamp-toggle" class="game-btn" type="button">Turn it off</button>
+        </div>
+        <div class="lamp-shade"></div>
+        <div class="lamp-light-cone"></div>
+        <div class="lamp-stand"></div>
+        <div class="lamp-base"></div>
+      </div>
+
+      <div class="celebration-table">
+        <div class="table-items-row">
+          <div class="cake-station">
+            <div class="cake-visual-wrap">
+              <div id="cake-candle" class="candle-unit">
+                <div class="candle-flame"></div>
+                <div class="candle-wax"></div>
+              </div>
+              <div class="sweet-potato-cake">
+                <div class="cake-frosting-stripe"></div>
+                <div id="cake-slice-overlay" class="cake-slice-overlay" style="width:0%;"></div>
+              </div>
+              <div class="cake-plate"></div>
+            </div>
+            <div class="cake-btns">
+              <button id="btn-blow-candle" class="game-btn warm" type="button">Blow</button>
+              <button id="btn-cut-cake" class="game-btn secondary hidden" type="button">Cut</button>
+            </div>
+          </div>
+
+          <div class="roasted-station">
+            <span id="ui-roasted-label" class="roasted-title">Roasted Sweet Potatoes</span>
+            <div id="roasted-plate" class="roasted-plate">
+              <span class="potato-piece" data-potato="1" title="Eat"></span>
+              <span class="potato-piece" data-potato="2" title="Eat"></span>
+              <span class="potato-piece" data-potato="3" title="Eat"></span>
+            </div>
+          </div>
+
+          <div class="gift-station">
+            <div id="gift-box-visual" class="gift-box-visual" role="button" tabindex="0" aria-label="Gift Box">
+              <svg viewBox="0 0 84 80" width="76" height="72">
+                <rect x="12" y="28" width="60" height="48" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="2.5" />
+                <rect x="37" y="28" width="10" height="48" fill="#fbbf24" />
+                <g class="gift-lid">
+                  <rect x="8" y="18" width="68" height="13" rx="4" fill="#dc2626" stroke="#991b1b" stroke-width="2.5" />
+                  <rect x="37" y="18" width="10" height="13" fill="#fbbf24" />
+                  <polygon points="39,18 28,28 34,29 42,20" fill="#f59e0b" />
+                  <polygon points="45,18 56,28 50,29 42,20" fill="#f59e0b" />
+                  <path d="M42,18 C25,3 17,18 42,18 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+                  <path d="M42,18 C59,3 67,18 42,18 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2" />
+                  <circle cx="42" cy="18" r="4.5" fill="#fef08a" stroke="#d97706" stroke-width="1.8" />
+                </g>
+              </svg>
+            </div>
+            <button id="btn-open-gift" class="game-btn" type="button">Open</button>
+            <button id="btn-open-envelope" class="game-btn secondary hidden" type="button">Envelope</button>
+          </div>
+        </div>
+
+        <div class="table-top"></div>
+        <div class="table-legs">
+          <div class="table-leg"></div>
+          <div class="table-leg"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Envelope & Letter Modal -->
+  <div id="letter-modal" class="hidden" role="dialog" aria-modal="true">
+    <div id="envelope-step" class="envelope-card">
+      <div style="font-size:2.4rem; margin-bottom:8px;">✉️</div>
+      <h2 id="ui-envelope-title" class="letter-heading">A Special Envelope for Ken</h2>
+      <p id="ui-envelope-desc" style="font-size:0.92rem; margin-bottom:16px;">
+        Unfold the envelope and open the letter inside.
+      </p>
+      <div class="letter-actions">
+        <button id="btn-unfold-letter" class="game-btn" type="button">Unfold Letter</button>
+        <button id="btn-close-envelope" class="game-btn secondary" type="button">Close</button>
+      </div>
+    </div>
+
+    <div id="letter-step" class="letter-card hidden">
+      <h2 id="letter-title" class="letter-heading">Welcome Home Ken</h2>
+      <div id="letter-paragraphs" class="letter-body"></div>
+      <div class="letter-actions">
+        <button id="btn-close-letter" class="game-btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
